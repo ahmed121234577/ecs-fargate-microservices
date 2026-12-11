@@ -1,0 +1,29 @@
+services:
+  auth:
+    build: ./services/auth
+    environment:
+      PORT: "3001"
+      SERVICE_NAME: "auth"
+    ports:
+      - "3001:3001"
+
+  notifications:
+    build: ./services/notifications
+    environment:
+      PORT: "3003"
+      SERVICE_NAME: "notifications"
+    ports:
+      - "3003:3003"
+
+  orders:
+    build: ./services/orders
+    environment:
+      PORT: "3002"
+      SERVICE_NAME: "orders"
+      AUTH_URL: "http://auth:3001"
+      NOTIFICATIONS_URL: "http://notifications:3003"
+    ports:
+      - "3002:3002"
+    depends_on:
+      - auth
+      - notifications
